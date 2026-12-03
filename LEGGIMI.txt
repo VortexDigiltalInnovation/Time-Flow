@@ -1,4 +1,13 @@
-# TimeFlow — PWA v3.9.9
+# TimeFlow — PWA v3.9.10
+
+## Novità v3.9.10
+- Esporta PDF e Excel: usano i colori del cliente (pallino colorato nel PDF, cella colorata in Excel).
+- Totale dovuto evidenziato: riga di riepilogo «TOTALE DOVUTO» in evidenza (verde scuro) e colonna Totale in evidenza su ogni riga.
+- PDF: box riepilogo con attività, ore, spese e totale dovuto; intestazione tabella verde brand.
+- Cache offline v3-9-10: apri l'app online e riaprila per aggiornare.
+
+# (storico) v3.9.9
+
 
 ## Novità v3.9.9
 - Versione dell'app mostrata in piccolo, discreta, sotto il titolo TimeFlow nella barra superiore (sempre visibile, non occupa spazio in più).
