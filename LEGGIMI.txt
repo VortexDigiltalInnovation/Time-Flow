@@ -1,4 +1,11 @@
-# TimeFlow — PWA v3.9.10
+# TimeFlow — PWA v3.9.11
+
+## Novità v3.9.11
+- Nuova icona app a tutta grandezza (clessidra dorata): favicon, icone PWA, maskable e logo in barra superiore.
+- Cache offline v3-9-11: apri l'app online e riaprila per aggiornare.
+
+# (storico) v3.9.10
+
 
 ## Novità v3.9.10
 - Esporta PDF e Excel: usano i colori del cliente (pallino colorato nel PDF, cella colorata in Excel).
