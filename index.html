@@ -115,7 +115,7 @@
             .border { border-color: #e2e8f0 !important; }
         }
     </style>
-    <script>window.APP_VERSION='3.9.16'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
+    <script>window.APP_VERSION='3.9.17'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
 <style id="tf-ui-v35">
 .tf-app-header{position:sticky!important;top:0;z-index:45;background:#0f172a!important;border-bottom:1px solid #1e293b;box-shadow:none!important}
 html{font-size:calc(100% * var(--tf-fs,1))}
@@ -637,6 +637,44 @@ html.tf-orn .tf-pc option,html.tf-teal .tf-pc option{background:#2c1723;color:#f
 html.tf-teal .tf-pc option{background:#1b2f55}
 @media (max-width:639px){.tf-period{gap:6px}.tf-pnav{gap:6px}}
 </style>
+<style id="tf-type">
+/* Scala tipografica unica: un solo carattere per interfaccia, pochi corpi e pesi ripetuti */
+html body button,html body input,html body select,html body textarea,html body label,html body option{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+html body #timer-display{font-variant-numeric:tabular-nums}
+html:not(.tf-orn) body #timer-display{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif!important;letter-spacing:.02em}
+html.tf-orn #tf-ai-panel h2{font-family:var(--tf-serif)!important}
+html.tf-orn #tf-kpis p{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif!important;font-weight:500!important}
+html.tf-orn .tf2-tab .tf2-l,html.tf-orn .tf2-tab .tf2-s,html.tf-orn .tf2-exp-cta,html.tf-orn .tf2-exp-cta span,html.tf-orn #tf-ai-quick button span,html.tf-orn #timer-btn span{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif!important}
+@media (max-width:639px){
+  html body #timer-client{padding:0 22px 0 10px!important;text-overflow:ellipsis}
+  html body #timer-round{padding:0 18px 0 8px!important}
+  /* pulsanti: 14 / 600 */
+  html body button:not(.tf2-fab):not([onclick^="cycleStatus"]):not(.tf2-tab){font-size:14px!important;font-weight:600!important;line-height:1.2}
+  html body .tf2-exp-cta{font-size:14px!important;font-weight:700!important}
+  html body #timer-btn{font-weight:700!important}
+  /* campi: 16 / 500 (16px evita lo zoom automatico su iPhone) */
+  html body input:not([type=checkbox]):not([type=color]):not([type=file]),html body select,html body textarea{font-size:16px!important;font-weight:500!important}
+  /* titoli di sezione */
+  html body main h2,html body #tf-ai-panel h2{font-size:14px!important;font-weight:700!important;line-height:1.25}
+  /* totali */
+  html body #tf-kpis span.uppercase{font-size:11px!important;font-weight:600!important;letter-spacing:.04em}
+  html body #tf-kpis div[id^="kpi-"]{font-size:20px!important;font-weight:700!important}
+  html body #tf-kpis p{font-size:11px!important;font-weight:400!important}
+  html body #timer-display{font-size:28px!important;font-weight:700!important}
+  /* testi secondari: 12 */
+  html body #timer-card label,html body #backup-banner,html body #backup-banner span,html body #tf-filter-text,html body #tf-ai-panel p{font-size:12px!important;font-weight:500}
+  html body #backup-banner button{font-size:12px!important;font-weight:600!important}
+  /* elenco attività */
+  html body #time-entries-mobile-list .truncate{font-size:14px!important;font-weight:700!important}
+  html body .tf-m-desc{font-size:13px!important;font-weight:500!important}
+  html body .tf-m-meta{font-size:12px!important;font-weight:400!important}
+  html body .tf-m-meta span.font-bold{font-size:14px!important;font-weight:700!important}
+  html body [onclick^="cycleStatus"]{font-size:12px!important;font-weight:600!important}
+  /* barra inferiore */
+  html body .tf2-tab .tf2-l,html body .tf2-fabw .tf2-l{font-size:11px!important;font-weight:600!important}
+  html body .tf2-tab .tf2-s{font-size:10px!important;font-weight:400!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
 
@@ -649,7 +687,7 @@ html.tf-teal .tf-pc option{background:#1b2f55}
             <div class="flex min-w-0 items-center gap-2">
                 <img src="./icons/icon-96.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0">
                 <span class="tf2-brand"><span class="font-bold text-base tracking-tight text-white leading-tight">TimeFlow</span>
-                <span id="app-version-badge" title="Versione dell'app">v3.9.16</span></span>
+                <span id="app-version-badge" title="Versione dell'app">v3.9.17</span></span>
             </div>
             <div class="flex items-center gap-1.5">
                 <div class="tf2-exp" id="tf2-exp"><button type="button" id="tf2-exp-btn" onclick="tfToggleExport(event)" aria-haspopup="true" aria-expanded="false" aria-controls="tf2-exp-menu" title="Esporta le attività (Excel, PDF, CSV)" aria-label="Esporta" class="tf2-exp-cta"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span>Esporta</span><i class="fa-solid fa-chevron-down tf2-exp-caret" aria-hidden="true"></i></button>
