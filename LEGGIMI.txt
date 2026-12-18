@@ -1,4 +1,5 @@
-# TimeFlow — PWA v3.9.14
+# TimeFlow — PWA v3.9.15
+- Nuova homepage Teal e indaco (kit alternativo) nel ciclo del pulsante tema; corretto il rettangolo non disegnato su iPhone; spazi ancora più compatti.
 - Un solo pulsante per tema e homepage (chiara, scura, ornata); layout più compatto e ottimizzato per smartphone.
 - Nuova homepage Ornata (kit grafico) e pulsante tavolozza in alto per passare da una homepage all'altra; la scelta resta salvata.
 - Google Calendar si collega da solo all'avvio (se il permesso è scaduto, al primo tocco).
