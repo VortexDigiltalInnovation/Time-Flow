@@ -1,3 +1,9 @@
+# TimeFlow — PWA v3.9.13
+- Nuova homepage Ornata (kit grafico) e pulsante tavolozza in alto per passare da una homepage all'altra; la scelta resta salvata.
+- Google Calendar si collega da solo all'avvio (se il permesso è scaduto, al primo tocco).
+- Corretti: date e durate nell'inserimento IA, sicurezza del ripristino, icone offline, sincronizzazione, pulsanti da 44px.
+- Drive si collega solo quando usi Backup (non più a ogni avviso).
+
 # TimeFlow — PWA v3.9.11
 
 ## Novità v3.9.11

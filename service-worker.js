@@ -1,5 +1,5 @@
 /* TimeFlow – Service Worker v3.9 */
-const VERSION = 'v3-9-11';
+const VERSION = 'v3-9-13';
 const SHELL_CACHE = 'timeflow-shell-' + VERSION;
 const RUNTIME_CACHE = 'timeflow-runtime-' + VERSION;
 const RUNTIME_MAX_ENTRIES = 80;
@@ -50,7 +50,7 @@ self.addEventListener('install', event => {
     await shell.addAll(APP_SHELL);
     const runtime = await caches.open(RUNTIME_CACHE);
     await Promise.allSettled(CDN_PRECACHE.map(async url => {
-      const res = await fetch(new Request(url, { mode: 'no-cors', credentials: 'omit' }));
+      const res = await fetch(new Request(url, { mode: url.includes('cdn.tailwindcss.com') ? 'no-cors' : 'cors', credentials: 'omit' }));
       if (res && (res.ok || res.type === 'opaque')) await runtime.put(url, res);
     }));
     await self.skipWaiting();
@@ -111,7 +111,7 @@ async function staleWhileRevalidate(event, cacheName) {
 async function cacheFirst(request) {
   const cache = await caches.open(RUNTIME_CACHE);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached && !(request.mode === 'cors' && cached.type === 'opaque')) return cached;
   try {
     const res = await fetch(request);
     if (res && (res.ok || res.type === 'opaque')) {
