@@ -115,7 +115,7 @@
             .border { border-color: #e2e8f0 !important; }
         }
     </style>
-    <script>window.APP_VERSION='3.9.13'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
+    <script>window.APP_VERSION='3.9.14'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
 <style id="tf-ui-v35">
 .tf-app-header{position:sticky!important;top:0;z-index:45;background:#0f172a!important;border-bottom:1px solid #1e293b;box-shadow:none!important}
 html{font-size:calc(100% * var(--tf-fs,1))}
@@ -353,7 +353,7 @@ html.tf-orn .tf2-brand,html.tf-orn .tf2-brand span{color:var(--tf-gold-bright)!i
 html.tf-orn #app-version-badge{color:var(--tf-text-muted)!important;font-family:Inter,sans-serif;font-size:11px}
 html.tf-orn .tf2-icon{background:radial-gradient(circle at 30% 25%,#5a3149,#2c1723)!important;border:1.5px solid var(--tf-gold-mid)!important;color:var(--tf-gold-bright)!important;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
 html.tf-orn .tf2-icon.ic-help{background:radial-gradient(circle at 30% 25%,#2a6676,#113a46)!important}
-html.tf-orn .tf2-icon.ic-theme{display:none}
+html.tf-orn 
 html.tf-orn .tf2-exp-cta{background:linear-gradient(180deg,#5a3149,#3a1d2e)!important;border:1.5px solid var(--tf-gold-mid)!important;color:var(--tf-text-light)!important;font-family:var(--tf-serif);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)!important}
 /* carte ornate */
 html.tf-orn #tf-ai-quick,html.tf-orn #timer-card,html.tf-orn #backup-banner,html.tf-orn #tf-kpis>div,html.tf-orn #time-entries-mobile-list>div,html.tf-orn main>section.bg-white,html.tf-orn #tf-ai-panel{
@@ -432,10 +432,74 @@ html.tf-orn footer,html.tf-orn body>footer{background:transparent!important;bord
 html.tf-orn footer *{color:var(--tf-text-muted)!important}
 /* pulsante cambio homepage */
 .tf2-icon.ic-home{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.5);color:#ddd6fe}
-@media(max-width:420px){.tf2-top .tf2-icon{width:40px;height:40px}.tf2-top .flex.items-center.gap-1\.5{gap:.3rem}.tf2-exp-cta span{display:none}.tf2-exp-cta{padding:0 .6rem}.tf2-brand{min-width:0}}
+@media(max-width:420px){.tf2-top .tf2-icon{width:40px;height:40px}.tf2-top .flex.items-center.gap-1\.5{gap:.3rem}.tf2-brand{min-width:0}}
 
 </style>
 <script>(function(){try{if(localStorage.getItem("timeflow_home_style")==="ornata")document.documentElement.classList.add("tf-orn")}catch(e){}})();</script>
+
+<style id="tf-mobile">
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+button,a,select,summary,[role=button],input[type=checkbox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){input:not([type=checkbox]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
+@media (max-width:639px){
+  main{padding:8px!important}
+  main>:not([hidden])~:not([hidden]){margin-top:8px!important}
+  footer.tf2-footer{display:none!important}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))!important}
+  .tf2-tab{min-height:56px!important}
+  /* inserimento IA su una riga */
+  #tf-home-top{padding:10px!important}
+  #tf-ai-quick>div{flex-direction:row!important;align-items:center!important;gap:6px!important}
+  #tf-ai-quick>div>div:first-child{padding:0!important}
+  #tf-ai-quick>div>div:first-child span{display:none}
+  #tf-ai-quick>div>div.relative{min-width:0}
+  #tf-ai-quick button{width:48px;padding:0!important;flex:none}
+  #tf-ai-quick .tf-ai-lbl{display:none}
+  #tf-ai-quick button i{font-size:15px!important}
+  #backup-banner{padding:6px 10px!important;font-size:11px!important;line-height:1.3}
+  /* timer su tre righe */
+  #timer-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important;padding-top:10px!important;margin-top:10px!important}
+  #timer-card>div{margin:0!important}
+  #timer-card .tf-t1,#timer-card .tf-t2,#timer-card .tf-t3{display:contents!important}
+  #timer-card .tf-t-title{display:none!important}
+  #timer-display{grid-column:1;grid-row:1;font-size:1.65rem!important;line-height:1}
+  #timer-btn{grid-column:2;grid-row:1;margin:0!important}
+  #timer-client{grid-column:1;grid-row:2;width:100%!important;min-width:0}
+  #timer-card label{grid-column:2;grid-row:2;white-space:nowrap;font-size:10.5px!important}
+  #timer-desc{grid-column:1/-1;grid-row:3;width:100%}
+  /* totali */
+  #tf-kpis{gap:8px!important}
+  html #tf-kpis>div{padding:8px 10px!important;min-height:0!important}
+  #tf-kpis>div .mt-1\.5{margin-top:2px!important}
+  #tf-kpis>div div[id^="kpi-"]{font-size:1.2rem!important;line-height:1.2}
+  #tf-kpis>div p{margin-top:0!important;line-height:1.2}
+  #tf-kpis>div>div:first-child>div{width:22px!important;height:22px!important}
+  html.tf-orn #tf-kpis>div>div:first-child>div{width:26px!important;height:32px!important;margin-top:-10px!important}
+  /* sezioni */
+  main>section.bg-white{padding:10px!important}
+  main>section.bg-white .gap-2\.5{gap:8px!important}
+  #tf-ai-panel{padding:8px 10px!important}
+  html.tf-orn #tf-home-top{gap:8px}
+  html.tf-orn #tf-ai-quick{padding:10px!important}
+  html.tf-orn #timer-card{padding:10px!important;margin:0!important}
+  html.tf-orn #backup-banner{padding:6px 10px!important}
+  html.tf-orn #table-view-container::before{margin:0 2px 6px;font-size:16px}
+  html.tf-orn #time-entries-mobile-list{gap:8px}
+  /* elenco attività */
+  #time-entries-mobile-list>div{padding:6px 10px 4px!important}
+  #time-entries-mobile-list{gap:0}
+  html.tf-orn #time-entries-mobile-list>div{padding:6px 10px 4px!important}
+  #time-entries-mobile-list>div{display:grid;gap:0!important}
+  #time-entries-mobile-list>div>*{margin:0!important}
+  .tf-m-desc{padding:0 0 2px 4px;line-height:1.25}
+  .tf-m-meta{padding:0 0 0 4px;border-top-width:0!important}
+  .tf-m-act{margin-left:auto}
+  .tf-m-act button{min-width:44px!important;min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0!important}
+  #time-entries-mobile-list>div .tf-m-meta{min-height:44px}
+  .tf2-exp-cta span{display:inline}
+}
+@media (max-width:350px){.tf2-exp-cta span{display:none!important}.tf2-exp-cta{padding:0!important;min-width:44px!important;justify-content:center}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
 
@@ -448,7 +512,7 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
             <div class="flex min-w-0 items-center gap-2">
                 <img src="./icons/icon-96.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0">
                 <span class="tf2-brand"><span class="font-bold text-base tracking-tight text-white leading-tight">TimeFlow</span>
-                <span id="app-version-badge" title="Versione dell'app">v3.9.13</span></span>
+                <span id="app-version-badge" title="Versione dell'app">v3.9.14</span></span>
             </div>
             <div class="flex items-center gap-1.5">
                 <div class="tf2-exp" id="tf2-exp"><button type="button" id="tf2-exp-btn" onclick="tfToggleExport(event)" aria-haspopup="true" aria-expanded="false" aria-controls="tf2-exp-menu" title="Esporta le attività (Excel, PDF, CSV)" aria-label="Esporta" class="tf2-exp-cta"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span>Esporta</span><i class="fa-solid fa-chevron-down tf2-exp-caret" aria-hidden="true"></i></button>
@@ -457,8 +521,7 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
                     <button type="button" class="tf2-mi" onclick="tfExport('pdf')"><span class="ic ic-p"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span>PDF<small>Report da salvare o stampare</small></span></button>
                     <button type="button" class="tf2-mi" onclick="tfExport('csv')"><span class="ic ic-c"><i class="fa-solid fa-file-csv" aria-hidden="true"></i></span><span>CSV<small>Per altri programmi</small></span></button>
                 </div></div>
-                <button type="button" id="btn-home-style" onclick="tfCycleHome()" title="Cambia homepage" aria-label="Cambia homepage" class="tf2-icon ic-home"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
-                <button type="button" onclick="toggleDarkMode()" title="Passa tra tema chiaro e scuro" aria-label="Cambia tema" class="tf2-icon ic-theme"><i id="theme-icon" class="fa-solid fa-moon text-amber-200" aria-hidden="true"></i></button>
+                <button type="button" id="btn-home-style" onclick="tfCycleHome()" title="Cambia tema" aria-label="Cambia tema" class="tf2-icon ic-theme"><i id="home-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
                 <button type="button" onclick="openGuide()" title="Apri la guida utente" aria-label="Guida utente" class="tf2-icon ic-help"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
                 <button id="btn-install" type="button" onclick="installApp()" title="Installa l'app sul dispositivo" aria-label="Installa l'app" class="tf2-icon ic-inst hidden"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
             </div>
@@ -504,8 +567,8 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
                            onkeydown="if(event.key==='Enter') processEmbeddedAIPrompt(this.value)" 
                            class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none shadow-xs">
                 </div>
-                <button onclick="processEmbeddedAIPrompt(document.getElementById('ai-quick-input').value)" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0">
-                    <i class="fa-solid fa-paper-plane text-[0.625rem]"></i> Analizza e Salva
+                <button aria-label="Analizza e salva" title="Analizza e salva" onclick="processEmbeddedAIPrompt(document.getElementById('ai-quick-input').value)" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0">
+                    <i class="fa-solid fa-paper-plane text-[0.625rem]"></i><span class="tf-ai-lbl">Analizza e Salva</span>
                 </button>
             </div>
         </section>
@@ -517,8 +580,8 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
 
         <!-- ===== TimeFlow v2: timer ===== -->
         <section id="timer-card" class="no-print pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-stopwatch text-brand-600 dark:text-brand-500 text-sm"></i> Timer attività</div>
+            <div class="tf-t1 flex items-center justify-between gap-2">
+                <div class="tf-t-title flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-stopwatch text-brand-600 dark:text-brand-500 text-sm"></i> Timer attività</div>
                 <label class="text-[0.6875rem] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">Arrotonda
                     <select id="timer-round" onchange="setTimerRound(this.value)" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-1.5 py-0.5 text-[0.6875rem]">
                         <option value="0">esatto</option>
@@ -527,10 +590,10 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
                     </select>
                 </label>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="tf-t2 flex flex-col sm:flex-row sm:items-center gap-2">
                 <select id="timer-client" aria-label="Cliente del timer" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none sm:w-48"></select>
                 <input type="text" id="timer-desc" maxlength="200" placeholder="Cosa stai facendo? (facoltativo)" class="flex-grow bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                <div class="flex items-center justify-between sm:justify-end gap-3">
+                <div class="tf-t3 flex items-center justify-between sm:justify-end gap-3">
                     <div id="timer-display" class="font-mono text-xl font-bold tabular-nums text-slate-900 dark:text-white" aria-live="off">00:00:00</div>
                     <button id="timer-btn" onclick="toggleTimer()" class="bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm min-w-[104px] justify-center"><i class="fa-solid fa-play text-[0.625rem]"></i> Avvia</button>
                 </div>
@@ -1863,18 +1926,18 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
                 mCard.className = "p-3 space-y-2 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors";
                 mCard.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2"><input type="checkbox" onchange="toggleSelectEntry('${entry.id}')" ${isChecked ? 'checked' : ''} class="rounded border-slate-300 text-brand-600 h-4 w-4"><span class="w-2.5 h-2.5 rounded-full" style="background-color: ${clientColor};"></span><span class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(clientName)}</span></div>
-                        <div>${getStatusBadgeHTML(entry)}</div>
+                        <div class="flex items-center gap-2 min-w-0"><input type="checkbox" onchange="toggleSelectEntry('${entry.id}')" ${isChecked ? 'checked' : ''} class="rounded border-slate-300 text-brand-600 h-4 w-4"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${clientColor};"></span><span class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(clientName)}</span></div>
+                        <div class="shrink-0">${getStatusBadgeHTML(entry)}</div>
                     </div>
-                    <div class="text-xs text-slate-800 dark:text-slate-200 font-medium pl-6">${escapeHtml(entry.description)}</div>
-                    <div class="flex items-center justify-between text-[0.6875rem] text-slate-500 dark:text-slate-400 pl-6 border-t border-slate-100 dark:border-slate-800/80 pt-1.5">
-                        <span><i class="fa-regular fa-calendar mr-1"></i>${formatDate(entry.date)}</span>
-                        <span><i class="fa-regular fa-clock mr-1"></i>${entry.hours}h (${entry.rateApplied}€/h)</span>
-                        <span class="font-bold text-slate-900 dark:text-white text-xs">€ ${Number(entry.totalAmount).toFixed(2)}</span>
-                    </div>
-                    <div class="flex justify-end gap-3 pl-6 pt-0.5 text-xs text-slate-400 no-print">
-                        <button onclick="editEntry('${entry.id}')" class="hover:text-slate-700"><i class="fa-solid fa-pen mr-1"></i>Modifica</button>
-                        <button onclick="deleteEntry('${entry.id}')" class="hover:text-red-500"><i class="fa-solid fa-trash mr-1"></i>Elimina</button>
+                    <div class="tf-m-desc text-xs text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(entry.description)}</div>
+                    <div class="tf-m-meta flex items-center justify-between gap-1 text-[0.6875rem] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/80">
+                        <span class="whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i>${formatDate(entry.date)}</span>
+                        <span class="whitespace-nowrap"><i class="fa-regular fa-clock mr-1"></i>${entry.hours}h (${entry.rateApplied}€/h)</span>
+                        <span class="font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap">€ ${Number(entry.totalAmount).toFixed(2)}</span>
+                        <span class="tf-m-act flex items-center no-print text-slate-400">
+                            <button aria-label="Modifica" title="Modifica" onclick="editEntry('${entry.id}')" class="hover:text-slate-700"><i class="fa-solid fa-pen"></i></button>
+                            <button aria-label="Elimina" title="Elimina" onclick="deleteEntry('${entry.id}')" class="hover:text-red-500"><i class="fa-solid fa-trash"></i></button>
+                        </span>
                     </div>
                 `;
                 mobileList.appendChild(mCard);
@@ -3333,21 +3396,29 @@ html.tf-orn footer *{color:var(--tf-text-muted)!important}
 </script>
 
 <script>
-/* Successione delle homepage: ogni tocco passa alla successiva (Classica -> Ornata -> Classica ...) */
+/* Un solo pulsante per tema e homepage: Chiara -> Scura -> Ornata -> Chiara ... */
 (function(){
-  var HOMES=[{id:'classica',name:'Classica'},{id:'ornata',name:'Ornata'}];
+  var MODES=[{id:'chiara',name:'Classica chiara',icon:'fa-sun',cls:'text-amber-300'},{id:'scura',name:'Classica scura',icon:'fa-moon',cls:'text-amber-200'},{id:'ornata',name:'Ornata',icon:'fa-palette',cls:''}];
   var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"> <rect x="12" y="6" width="40" height="6" rx="2" fill="#e0be6f" stroke="#7d6026" stroke-width="2"/> <rect x="12" y="52" width="40" height="6" rx="2" fill="#e0be6f" stroke="#7d6026" stroke-width="2"/> <path d="M18 12C18 24 28 30 32 32C28 34 18 40 18 52H46C46 40 36 34 32 32C36 30 46 24 46 12H18Z" fill="#2c1723" stroke="#c29b48" stroke-width="2.5"/> <path d="M23 16H41C40 22 35 27 32 29C29 27 24 22 23 16Z" fill="#e0be6f" opacity="0.85"/> <path d="M22 48C23 43 29 39 32 37C35 39 41 43 42 48H22Z" fill="#e0be6f"/> </svg>', key='timeflow_home_style', img, orig;
-  function cur(){ try{ var v=localStorage.getItem(key); for(var i=0;i<HOMES.length;i++) if(HOMES[i].id===v) return i; }catch(e){} return 0; }
+  function cur(){ try{ if(localStorage.getItem(key)==='ornata') return 2; }catch(e){} var s=null; try{ s=localStorage.getItem('timeflow_theme'); }catch(e){} return (s==='dark'||(s===null&&document.documentElement.classList.contains('dark')))?1:0; }
   function apply(i,say){
-    var h=HOMES[i], next=HOMES[(i+1)%HOMES.length], de=document.documentElement;
-    de.classList.toggle('tf-orn', h.id==='ornata');
-    img=img||document.querySelector('.tf-app-header img'); if(img){ orig=orig||img.getAttribute('src'); img.src = h.id==='ornata' ? 'data:image/svg+xml,'+encodeURIComponent(LOGO) : orig; }
-    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content = h.id==='ornata' ? '#442336' : '#102b35';
-    var b=document.getElementById('btn-home-style'); if(b){ b.title='Homepage '+h.name+' — tocca per passare alla '+next.name; b.setAttribute('aria-label',b.title); }
-    if(say && typeof toast==='function') toast('Homepage '+h.name,'success');
+    var m=MODES[i], next=MODES[(i+1)%3], de=document.documentElement;
+    de.classList.toggle('tf-orn', m.id==='ornata');
+    img=img||document.querySelector('.tf-app-header img'); if(img){ orig=orig||img.getAttribute('src'); img.src = m.id==='ornata' ? 'data:image/svg+xml,'+encodeURIComponent(LOGO) : orig; }
+    var t=document.querySelector('meta[name="theme-color"]'); if(t) t.content = m.id==='ornata' ? '#442336' : (de.classList.contains('dark')?'#0f172a':'#102b35');
+    var ic=document.getElementById('home-icon'); if(ic) ic.className='fa-solid '+m.icon+' '+m.cls;
+    var b=document.getElementById('btn-home-style'); if(b){ b.title='Tema: '+m.name+' — tocca per '+next.name; b.setAttribute('aria-label',b.title); }
+    if(say && typeof toast==='function') toast('Tema: '+m.name,'success');
   }
-  window.tfCycleHome=function(){ var i=(cur()+1)%HOMES.length; try{localStorage.setItem(key,HOMES[i].id)}catch(e){} apply(i,true); };
+  window.tfCycleHome=function(){
+    var i=(cur()+1)%3;
+    try{ localStorage.setItem(key, i===2?'ornata':'classica'); }catch(e){}
+    if(i===0 && typeof setDarkMode==='function') setDarkMode(false);
+    if(i===1 && typeof setDarkMode==='function') setDarkMode(true);
+    apply(i,true);
+  };
   document.addEventListener('DOMContentLoaded',function(){ apply(cur(),false); });
+  window.addEventListener('load',function(){ apply(cur(),false); });
 })();
 </script>
 </body>
