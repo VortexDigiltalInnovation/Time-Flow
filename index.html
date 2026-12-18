@@ -115,7 +115,7 @@
             .border { border-color: #e2e8f0 !important; }
         }
     </style>
-    <script>window.APP_VERSION='3.9.15'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
+    <script>window.APP_VERSION='3.9.16'; document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app-version-badge'); if(b) b.textContent='v'+window.APP_VERSION;});</script>
 <style id="tf-ui-v35">
 .tf-app-header{position:sticky!important;top:0;z-index:45;background:#0f172a!important;border-bottom:1px solid #1e293b;box-shadow:none!important}
 html{font-size:calc(100% * var(--tf-fs,1))}
@@ -613,6 +613,30 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
   main>section:has(#monthly-stats-container.hidden)>div:first-child{border-bottom:0!important;padding-bottom:0!important}
 }
 </style>
+
+<style id="tf-period-style">
+.tf-period{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+.tf-pc{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;border-radius:.5rem;min-height:44px}
+.dark .tf-pc{background:#1e293b;border-color:#334155;color:#e2e8f0}
+.tf-psel{flex:1 1 100%;min-width:0}
+.tf-p-on .tf-psel{flex:0 0 104px}
+.tf-pnav{display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0}
+.tf-pnav.hidden{display:none}
+.tf-pbtn{flex:none;width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tf-plabel{flex:1;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-pdate{flex:1 1 0;min-width:0;padding:0 4px;text-align:center}
+#tf-filter-reset{white-space:nowrap}
+.tf-psep{flex:none;opacity:.6}
+.tf-p-on .tf-psel{border-color:#10b981}
+html.tf-orn .tf-pc,html.tf-teal .tf-pc{background:rgba(0,0,0,.28)!important;color:var(--tf-text-light,#f4f7f8)!important}
+html.tf-orn .tf-pc{border:1px solid rgba(194,155,72,.5)!important}
+html.tf-teal .tf-pc{border:1px solid rgba(255,255,255,.2)!important;color:#f4f7f8!important}
+html.tf-orn .tf-p-on .tf-psel,html.tf-teal .tf-p-on .tf-psel{border-color:#e0be6f!important}
+html.tf-teal .tf-p-on .tf-psel{border-color:#3eb489!important}
+html.tf-orn .tf-pc option,html.tf-teal .tf-pc option{background:#2c1723;color:#f4f7f8}
+html.tf-teal .tf-pc option{background:#1b2f55}
+@media (max-width:639px){.tf-period{gap:6px}.tf-pnav{gap:6px}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
 
@@ -625,7 +649,7 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
             <div class="flex min-w-0 items-center gap-2">
                 <img src="./icons/icon-96.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0">
                 <span class="tf2-brand"><span class="font-bold text-base tracking-tight text-white leading-tight">TimeFlow</span>
-                <span id="app-version-badge" title="Versione dell'app">v3.9.15</span></span>
+                <span id="app-version-badge" title="Versione dell'app">v3.9.16</span></span>
             </div>
             <div class="flex items-center gap-1.5">
                 <div class="tf2-exp" id="tf2-exp"><button type="button" id="tf2-exp-btn" onclick="tfToggleExport(event)" aria-haspopup="true" aria-expanded="false" aria-controls="tf2-exp-menu" title="Esporta le attività (Excel, PDF, CSV)" aria-label="Esporta" class="tf2-exp-cta"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span>Esporta</span><i class="fa-solid fa-chevron-down tf2-exp-caret" aria-hidden="true"></i></button>
@@ -809,6 +833,25 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
                         </button>
                     </div>
                     <div id="tf-filter-summary" class="no-print flex items-center justify-between gap-2 text-[0.6875rem] text-slate-500 dark:text-slate-400"><span id="tf-filter-text"></span><button type="button" id="tf-filter-reset" onclick="tfResetFilters()" class="hidden font-semibold text-brand-600 dark:text-brand-400 min-h-[40px] px-2">Azzera filtri</button></div>
+                </div>
+
+                <div id="tf-period-row" class="tf-period no-print">
+                    <select id="tf-period-mode" onchange="tfSetPeriodMode(this.value)" aria-label="Periodo da visualizzare" class="tf-pc tf-psel text-xs font-medium px-2.5">
+                        <option value="all">Tutto il periodo</option>
+                        <option value="month">Mese</option>
+                        <option value="year">Anno</option>
+                        <option value="custom">Periodo</option>
+                    </select>
+                    <div id="tf-period-nav" class="tf-pnav hidden">
+                        <button type="button" onclick="tfPeriodStep(-1)" aria-label="Periodo precedente" class="tf-pc tf-pbtn"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button type="button" id="tf-period-label" onclick="tfPeriodToday()" title="Torna a oggi" class="tf-pc tf-plabel text-xs font-semibold"></button>
+                        <button type="button" onclick="tfPeriodStep(1)" aria-label="Periodo successivo" class="tf-pc tf-pbtn"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div id="tf-period-custom" class="tf-pnav hidden">
+                        <input type="date" id="tf-period-from" onchange="tfPeriodCustom()" aria-label="Dal" class="tf-pc tf-pdate text-xs">
+                        <span class="tf-psep" aria-hidden="true">–</span>
+                        <input type="date" id="tf-period-to" onchange="tfPeriodCustom()" aria-label="Al" class="tf-pc tf-pdate text-xs">
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
@@ -1886,7 +1929,7 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 
         function renderKPIs() {
             let totalRevenue = 0, unbilled = 0, invoiced = 0, paid = 0, totalHours = 0;
-            timeEntries.forEach(entry => {
+            (window.tfPeriodEntries ? window.tfPeriodEntries() : timeEntries).forEach(entry => {
                 const amount = Number(entry.totalAmount) || 0;
                 const hours = Number(entry.hours) || 0;
                 totalRevenue += amount;
@@ -1902,7 +1945,7 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
             document.getElementById('kpi-invoiced').innerText = `€ ${invoiced.toFixed(2)}`;
             document.getElementById('kpi-paid').innerText = `€ ${paid.toFixed(2)}`;
             const _ar = document.getElementById('kpi-avg-rate'); if (_ar) _ar.innerHTML = `€ ${avgRate.toFixed(2)}<span class="text-xs font-normal text-slate-400">/h</span>`;
-            document.getElementById('kpi-hours-sub').innerText = `${totalHours.toFixed(1)}h totali`;
+            document.getElementById('kpi-hours-sub').innerText = (window.tfPeriodActive && window.tfPeriodActive()) ? `${totalHours.toFixed(1)}h · ${window.tfPeriodShort()}` : `${totalHours.toFixed(1)}h totali`;
         }
 
         function renderMonthlyStats() {
@@ -1910,7 +1953,7 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
             container.innerHTML = '';
             const monthlyMap = {};
 
-            timeEntries.forEach(entry => {
+            (window.tfPeriodEntries ? window.tfPeriodEntries() : timeEntries).forEach(entry => {
                 if (!entry.date) return;
                 const [year, month] = entry.date.split('-');
                 const key = `${year}-${month}`;
@@ -1990,7 +2033,8 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
                 const matchClient = (clientFilter === 'ALL' || entry.clientId === clientFilter);
                 const matchStatus = (statusFilter === 'ALL' || entry.status === statusFilter);
                 const matchSearch = !searchQuery || entry.description.toLowerCase().includes(searchQuery) || getClientName(entry.clientId).toLowerCase().includes(searchQuery);
-                return matchClient && matchStatus && matchSearch;
+                const matchPeriod = !window.tfInPeriod || window.tfInPeriod(entry.date);
+                return matchClient && matchStatus && matchSearch && matchPeriod;
             });
         }
 
@@ -2406,6 +2450,7 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
             const def = tfFillExportPeriods();
             document.getElementById('export-preset-select').value = def;
             applyExportPreset();
+            if (window.tfPeriodExportDefault) window.tfPeriodExportDefault();
             document.getElementById('export-modal').classList.remove('hidden');
         }
         function closeExportFilterModal() { document.getElementById('export-modal').classList.add('hidden'); }
@@ -3480,17 +3525,17 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
     /* Riepilogo dei filtri + stato vuoto utile */
     function filtersActive() {
         var c = $('filter-client'), s = $('filter-status'), q = $('search-input');
-        return !!((c && c.value !== 'ALL') || (s && s.value !== 'ALL') || (q && q.value.trim()));
+        return !!((c && c.value !== 'ALL') || (s && s.value !== 'ALL') || (q && q.value.trim()) || (window.tfPeriodActive && window.tfPeriodActive()));
     }
     window.tfResetFilters = function () {
         var c = $('filter-client'), s = $('filter-status'), q = $('search-input');
-        if (c) c.value = 'ALL'; if (s) s.value = 'ALL'; if (q) q.value = ''; renderApp();
+        if (c) c.value = 'ALL'; if (s) s.value = 'ALL'; if (q) q.value = ''; if (window.tfPeriodReset) window.tfPeriodReset(); renderApp();
     };
     function updateSummary() {
         var t = $('tf-filter-text'); if (!t) return;
         var list = getFilteredEntries(), h = 0, tot = 0, act = filtersActive();
         list.forEach(function (e) { h += Number(e.hours) || 0; tot += Number(e.totalAmount) || 0; });
-        t.textContent = list.length + ' attività · ' + (Math.round(h * 100) / 100) + ' h · € ' + tot.toFixed(2) + (act ? ' (filtrate)' : '');
+        t.textContent = list.length + ' attività · ' + (Math.round(h * 100) / 100) + ' h · € ' + tot.toFixed(2) + '';
         var r = $('tf-filter-reset'); if (r) r.classList.toggle('hidden', !act);
         var es = $('empty-state'), eb = $('tf-empty-btn');
         if (es && eb) {
@@ -3508,6 +3553,71 @@ html.tf-orn body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 })();
 </script>
 
+<script>
+/* Periodo da visualizzare: Tutto / Mese / Anno / Periodo personalizzato */
+(function(){
+  var KEY='timeflow_period', P={mode:'all',y:0,m:0,from:'',to:''};
+  function $(i){return document.getElementById(i);}
+  function pad(n){return (n<10?'0':'')+n;}
+  function ds(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function now(){var d=new Date();P.y=d.getFullYear();P.m=d.getMonth();}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({mode:P.mode,from:P.from,to:P.to}));}catch(e){}}
+  function load(){now();try{var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&/^(all|month|year|custom)$/.test(s.mode)){P.mode=s.mode;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(s.from))P.from=s.from; if(/^\d{4}-\d{2}-\d{2}$/.test(s.to))P.to=s.to;}}catch(e){}}
+  function range(){
+    if(P.mode==='month'){var l=new Date(P.y,P.m+1,0).getDate();return [P.y+'-'+pad(P.m+1)+'-01',P.y+'-'+pad(P.m+1)+'-'+pad(l)];}
+    if(P.mode==='year')return [P.y+'-01-01',P.y+'-12-31'];
+    if(P.mode==='custom'){var a=P.from,b=P.to;if(a&&b&&a>b){var t=a;a=b;b=t;}return [a,b];}
+    return ['',''];}
+  window.tfPeriodActive=function(){return P.mode!=='all';};
+  window.tfPeriodRange=range;
+  window.tfInPeriod=function(d){if(P.mode==='all')return true;var r=range();d=d||'';if(!d)return false;return (!r[0]||d>=r[0])&&(!r[1]||d<=r[1]);};
+  window.tfPeriodEntries=function(){return timeEntries.filter(function(e){return window.tfInPeriod(e.date);});};
+  function mname(){return (typeof TF_MESI!=='undefined'&&TF_MESI[P.m])||['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][P.m];}
+  window.tfPeriodShort=function(){if(P.mode==='month')return mname().slice(0,3).toLowerCase()+' '+P.y;if(P.mode==='year')return String(P.y);return 'periodo';};
+  function syncCalendar(){try{
+    if(P.mode==='month'||P.mode==='year'){var m=P.mode==='month'?P.m:Math.min(currentCalendarDate.getMonth(),11);currentCalendarDate=new Date(P.y,m,1);}
+    else if(P.mode==='custom'&&P.from){var a=P.from.split('-');currentCalendarDate=new Date(+a[0],+a[1]-1,1);}
+  }catch(e){}}
+  function paint(){
+    var sel=$('tf-period-mode'); if(sel)sel.value=P.mode;
+    var nav=$('tf-period-nav'),cu=$('tf-period-custom');
+    if(nav)nav.classList.toggle('hidden',!(P.mode==='month'||P.mode==='year'));
+    if(cu)cu.classList.toggle('hidden',P.mode!=='custom');
+    var l=$('tf-period-label'); if(l)l.textContent=P.mode==='month'?mname()+' '+P.y:P.mode==='year'?'Anno '+P.y:'';
+    var f=$('tf-period-from'),t=$('tf-period-to'); if(f)f.value=P.from||''; if(t)t.value=P.to||'';
+    var row=$('tf-period-row'); if(row)row.classList.toggle('tf-p-on',P.mode!=='all');
+  }
+  function go(){save();paint();syncCalendar();if(typeof renderApp==='function')renderApp();}
+  window.tfSetPeriodMode=function(m){
+    P.mode=m; if(m==='month'||m==='year')now();
+    if(m==='custom'&&(!P.from||!P.to)){var d=new Date();P.from=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01';P.to=ds(d);}
+    go();};
+  window.tfPeriodStep=function(dir){
+    if(P.mode==='month'){P.m+=dir;if(P.m<0){P.m=11;P.y--;}else if(P.m>11){P.m=0;P.y++;}}
+    else if(P.mode==='year'){P.y+=dir;}
+    go();};
+  window.tfPeriodToday=function(){now();go();};
+  window.tfPeriodCustom=function(){var f=$('tf-period-from'),t=$('tf-period-to');P.from=f?f.value:'';P.to=t?t.value:'';save();syncCalendar();if(typeof renderApp==='function')renderApp();};
+  window.tfPeriodReset=function(){P.mode='all';save();paint();};
+  window.tfPeriodExportDefault=function(){
+    if(P.mode==='all')return;
+    var sel=$('export-preset-select'),s=$('export-start-date'),e=$('export-end-date'); if(!sel||!s||!e)return;
+    var key=P.mode==='month'?'M:'+P.y+'-'+pad(P.m+1):P.mode==='year'?'Y:'+P.y:'';
+    if(key&&[].some.call(sel.options,function(o){return o.value===key;})){sel.value=key;applyExportPreset();return;}
+    var r=range();s.value=r[0]||'';e.value=r[1]||'';if(typeof tfUpdateExportSummary==='function')tfUpdateExportSummary();};
+  /* il calendario segue il periodo scelto */
+  var occ=window.changeCalendarMonth;
+  if(typeof occ==='function')window.changeCalendarMonth=function(){var r=occ.apply(this,arguments);
+    try{if(P.mode==='month'){P.y=currentCalendarDate.getFullYear();P.m=currentCalendarDate.getMonth();save();paint();renderApp();}
+        else if(P.mode==='year'&&P.y!==currentCalendarDate.getFullYear()){P.y=currentCalendarDate.getFullYear();save();paint();renderApp();}}catch(e){}
+    return r;};
+  load();
+  function init(){paint();syncCalendar();try{renderApp();}catch(e){}}
+  document.addEventListener('DOMContentLoaded',init); window.addEventListener('load',function(){paint();});
+})();
+</script>
 <script>
 /* Un solo pulsante: Chiara -> Scura -> Ornata -> Teal -> Chiara ... */
 (function(){
